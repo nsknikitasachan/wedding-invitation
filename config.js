@@ -1,12 +1,11 @@
 // Personalised wedding invitation details.
-// Edit this file if you want to add exact event times or a more precise venue address.
 // India timezone: +05:30
 
 window.weddingConfig = {
   brideName: "Nikita",
   groomName: "Abhishek",
 
-  // Tuesday, 9 February 2027. Change the time when it is confirmed.
+  // Tuesday, 9 February 2027
   weddingDateTime: "2027-02-09T19:00:00+05:30",
   weddingDateDisplay: "9 February 2027",
   weddingWeekday: "TUESDAY",
@@ -14,12 +13,16 @@ window.weddingConfig = {
 
   venueName: "Moon and Mars",
   venueAddress: "Moon and Mars, Kanpur, Uttar Pradesh, India",
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=Moon+and+Mars+Kanpur",
+  mapUrl: "https://google.com",
+
+  // Temporary couple placeholder (replace file later with your own photo)
+  couplePhoto: "couple-placeholder.jpg",
 
   events: [
     {
       name: "Haldi",
       icon: "☼",
+      image: "haldi-decor.jpg",
       description: "A little sunshine, laughter and lots of happiness.",
       date: "Date to be announced",
       time: "Time to be announced",
@@ -28,6 +31,7 @@ window.weddingConfig = {
     {
       name: "Mehendi",
       icon: "✿",
+      image: "mehendi-decor.jpg",
       description: "Colours, music and beautiful memories.",
       date: "Date to be announced",
       time: "Time to be announced",
@@ -36,6 +40,7 @@ window.weddingConfig = {
     {
       name: "Wedding",
       icon: "♡",
+      image: "wedding-decor.jpg",
       description: "The beginning of our forever.",
       date: "9 February 2027",
       time: "Time to be announced",
