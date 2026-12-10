@@ -2,17 +2,17 @@
 // India timezone: +05:30
 
 window.weddingConfig = {
-  brideName: "Nikita",
-  groomName: "Abhishek",
+  brideName: "Abhishek",
+  groomName: "Nikita",
 
   // Tuesday, 9 February 2027
   weddingDateTime: "2027-02-09T19:00:00+05:30",
   weddingDateDisplay: "9 February 2027",
   weddingWeekday: "TUESDAY",
-  ceremonyTime: "Time to be announced",
+  ceremonyTime: "6:30 pm",
 
   venueName: "Moon and Mars",
-  venueAddress: "Moon and Mars, Kanpur, Uttar Pradesh, India",
+  venueAddress: "Moon and Mars, Rooma, Kanpur, Uttar Pradesh, India",
   mapUrl: "https://google.com",
 
   // Temporary couple placeholder (replace file later with your own photo)
@@ -24,18 +24,18 @@ window.weddingConfig = {
       icon: "☼",
       image: "haldi-decor.webp",
       description: "A little sunshine, laughter and lots of happiness.",
-      date: "Date to be announced",
-      time: "Time to be announced",
-      venue: "Kanpur"
+      date: "8 February 2027 - Afternoon",
+      time: "",
+      venue: "Dress Code: Shades of Yellow (or Green, if yellow isn't available)—wear whatever makes you feel your best!"
     },
     {
       name: "Sangeet",
       icon: "✿",
       image: "sangeet-decor.webp",
       description: "Colours, music and beautiful memories.",
-      date: "Date to be announced",
-      time: "Time to be announced",
-      venue: "Kanpur"
+      date: "8 February 2027 - Evening",
+      time: "",
+      venue: ""
     },
     {
       name: "Wedding",
@@ -43,8 +43,8 @@ window.weddingConfig = {
       image: "wedding-decor.webp",
       description: "The beginning of our forever.",
       date: "9 February 2027",
-      time: "Time to be announced",
-      venue: "Moon and Mars, Kanpur"
+      time: "",
+      venue: ""
     }
   ]
 };
