@@ -29,9 +29,9 @@ window.weddingConfig = {
       venue: "Kanpur"
     },
     {
-      name: "Mehendi",
+      name: "Sangeet",
       icon: "✿",
-      image: "mehendi-decor.jpg",
+      image: "sangeet-decor.jpg",
       description: "Colours, music and beautiful memories.",
       date: "Date to be announced",
       time: "Time to be announced",
