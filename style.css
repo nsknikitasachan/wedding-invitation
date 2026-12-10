@@ -287,3 +287,22 @@
     max-width:330px;
   }
 }
+
+
+/* Mobile-first closing photo reveal gallery */
+.closing{padding:clamp(48px,8vw,82px) 14px 54px;background:radial-gradient(ellipse at 50% 0%,rgba(222,190,129,.22),transparent 48%),linear-gradient(180deg,#fbf5e9 0%,#f5ead8 100%)}
+.closing .darkstar{margin:0 auto 18px;font-size:1.9rem;text-shadow:0 3px 14px rgba(181,141,74,.22)}
+.closing>.eyebrow{margin:0 auto}
+.scratch-intro{margin:10px auto 5px;color:#173452;font:italic 1.35rem/1.35 'Cormorant Garamond',serif}
+.scratch-hint{margin:0 auto;color:#98733b;font-size:.57rem;font-weight:600;letter-spacing:.18em}
+.scratch-photo-row{display:flex;align-items:flex-start;justify-content:flex-start;gap:16px;width:100%;max-width:1120px;margin:24px auto 22px;padding:8px max(7vw,18px) 20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:max(7vw,18px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.scratch-photo-row::-webkit-scrollbar{display:none}
+.closing-scratch{position:relative;flex:0 0 min(82vw,360px);width:min(82vw,360px);max-width:none;height:auto;overflow:hidden;aspect-ratio:auto;background:#fffaf0;border:1px solid rgba(174,132,62,.52);border-radius:12px;box-shadow:0 12px 30px rgba(20,37,57,.16),0 2px 7px rgba(20,37,57,.08);scroll-snap-align:center;touch-action:pan-y;user-select:none}
+.closing-scratch:before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,169,104,.45);border-radius:7px;z-index:1;pointer-events:none}
+.closing-scratch img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#f5ead7}
+.closing-scratch .scratch-cover{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none;z-index:2}
+.closing-scratch .scratch-cover.is-cleared{opacity:0;pointer-events:none;transition:opacity .45s ease}
+.closing .tagline{color:#98733b;margin:18px auto 12px}
+@media(min-width:701px){.scratch-photo-row{justify-content:center;flex-wrap:wrap;overflow:visible;padding:12px 18px 24px;scroll-snap-type:none}.closing-scratch{flex:0 1 calc(25% - 16px);width:calc(25% - 16px);max-width:250px}}
+@media(max-width:390px){.closing-scratch{flex-basis:86vw;width:86vw}.scratch-photo-row{gap:12px;padding-inline:5vw;scroll-padding-inline:5vw}}
+@media(prefers-reduced-motion:reduce){.closing-scratch .scratch-cover.is-cleared{transition:none}}
