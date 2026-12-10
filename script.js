@@ -40,6 +40,19 @@ function initScratchGallery(){
    const g=ctx.createLinearGradient(0,0,r.width,r.height);
    g.addColorStop(0,"#ead9b8");g.addColorStop(.5,"#caa45f");g.addColorStop(1,"#ead9b8");
    ctx.globalCompositeOperation="source-over";ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);
+   // Print the prompt on the scratch foil itself so it disappears as the user scratches.
+   const label="SCRATCH TO REVEAL";
+   const fontSize=Math.max(11,Math.min(16,r.width*0.038));
+   ctx.save();
+   ctx.globalCompositeOperation="source-over";
+   ctx.fillStyle="rgba(78,57,28,.82)";
+   ctx.font=`600 ${fontSize}px Georgia, serif`;
+   ctx.textAlign="center";
+   ctx.textBaseline="middle";
+   ctx.shadowColor="rgba(255,248,230,.55)";
+   ctx.shadowBlur=3;
+   ctx.fillText(label,r.width/2,r.height/2);
+   ctx.restore();
   }
   function scratch(e){
    if(!drawing||cleared)return;
