@@ -24,30 +24,28 @@ window.weddingConfig = {
       icon: "☼",
       image: "haldi-decor.webp",
       description: "A little sunshine, laughter and lots of happiness.",
-      date: "8 February 2027 - Afternoon",
-      time: "",
-      dress_code: "Shades of Yellow (or Green, if yellow isn't available) - wear whatever makes you feel your best!",
-      venue: "Moon and Mars Resorts"
+      date: "Dress Code : Shades of Yellow (or Green, if yellow isn't available) - wear whatever makes you feel your best!",
+      venue: "8 February 2027 - Afternoon"
     },
     {
       name: "Sangeet",
       icon: "✿",
       image: "sangeet-decor.webp",
       description: "Music, Dance and beautiful memories.",
-      date: "8 February 2027 - Evening",
+      date: "",
       time: "",
       dress_code: "",
-      venue: "Moon and Mars, Kanpur"
+      venue: "8 February 2027 - Evening"
     },
     {
       name: "Wedding",
       icon: "♡",
       image: "wedding-decor.webp",
       description: "The beginning of our forever.",
-      date: "9 February 2027 - Evening",
+      date: "",
       dress_code: "",
       time: "",
-      venue: "Moon and Mars, Kanpur"
+      venue: "9 February 2027 - Evening"
     }
   ]
 };
