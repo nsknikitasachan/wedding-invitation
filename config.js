@@ -32,7 +32,7 @@ window.weddingConfig = {
       name: "Sangeet",
       icon: "✿",
       image: "sangeet-decor.webp",
-      description: "Colours, music and beautiful memories.",
+      description: "Dance, music and beautiful memories.",
       date: "",
       time: "",
       venue: "8 February 2027 - Evening"
