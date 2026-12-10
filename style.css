@@ -61,8 +61,19 @@
  .paper{padding:52px 24px;margin:28px auto}
  .event-image{height:190px}
  .event-card-content{padding:19px}
- .music-toggle{right:12px;bottom:12px;padding:7px 9px;font-size:0.52rem;
-  border-radius:20px;}
+ .music-toggle{.music-toggle {
+    padding: 5px 8px !important;
+    font-size: 9px !important;
+    line-height: 1 !important;
+    letter-spacing: 0.03em !important;
+    border-radius: 15px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    right: 10px !important;
+    bottom: 10px !important;
+  }
+}}
 }
 
 
