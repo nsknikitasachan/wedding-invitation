@@ -61,19 +61,7 @@
  .paper{padding:52px 24px;margin:28px auto}
  .event-image{height:190px}
  .event-card-content{padding:19px}
- .music-toggle{.music-toggle {
-    padding: 5px 8px !important;
-    font-size: 9px !important;
-    line-height: 1 !important;
-    letter-spacing: 0.03em !important;
-    border-radius: 15px !important;
-    width: auto !important;
-    min-width: 0 !important;
-    height: auto !important;
-    right: 10px !important;
-    bottom: 10px !important;
-  }
-}}
+ .music-toggle{right:12px;bottom:12px;padding:11px 14px}
 }
 
 
@@ -150,4 +138,83 @@
   .paper .date-box, .paper .copy {
     animation: none !important;
   }
+}
+
+
+/* Scratch-to-reveal memory gallery — added after the closing invitation */
+.memory-gallery{
+  padding:76px 20px 86px;
+  text-align:center;
+  color:var(--ink);
+  background:linear-gradient(145deg,#fffaf1,#f4ead8);
+}
+.memory-gallery h2{
+  margin:10px 0 12px;
+  color:#173452;
+  font:400 clamp(2.35rem,6vw,3.5rem) 'Cormorant Garamond',serif;
+}
+.memory-intro{
+  max-width:560px;
+  margin:0 auto 32px;
+  color:#465064;
+  font:1.18rem/1.55 'Cormorant Garamond',serif;
+}
+.scratch-grid{
+  width:min(100%,920px);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+}
+.scratch-card{
+  margin:0;
+  padding:12px 12px 14px;
+  background:#fffaf1;
+  border:1px solid #d4b77e;
+  box-shadow:0 10px 26px rgba(38,31,20,.12);
+}
+.scratch-frame{
+  position:relative;
+  overflow:hidden;
+  width:100%;
+  aspect-ratio:4/3;
+  background:#e9d6ae;
+  touch-action:none;
+  user-select:none;
+}
+.scratch-frame img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.scratch-cover{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  cursor:crosshair;
+  touch-action:none;
+}
+.scratch-card p{
+  margin:12px 0 0;
+  color:#8f6c35;
+  font:500 .72rem Montserrat,Arial,sans-serif;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.scratch-cover.is-cleared{
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .45s ease;
+}
+@media(max-width:600px){
+  .memory-gallery{padding:58px 14px 66px}
+  .scratch-grid{gap:12px}
+  .scratch-card{padding:7px 7px 10px}
+  .scratch-card p{font-size:.58rem;letter-spacing:.07em}
+  .memory-intro{font-size:1.08rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .scratch-cover.is-cleared{transition:none}
 }

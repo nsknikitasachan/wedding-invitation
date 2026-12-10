@@ -18,3 +18,15 @@ Also upload your own licensed/owned background audio file named exactly `music.m
 The site starts music after the visitor clicks Open Invitation. The floating music control toggles playback.
 
 Do not delete your existing README or unrelated repository files.
+
+
+## Scratch-to-reveal memory gallery
+A four-photo scratch gallery has been added at the very end of the invitation. Visitors can scratch the gold cover with a mouse, finger, or stylus. The gallery images are:
+- `abhiniks1.png` — couple pixel-art portrait
+- `abhiniks2.jpg` — Haldi decor
+- `abhiniks3.jpg` — Sangeet decor
+- `abhiniks4.jpg` — Wedding decor
+
+To use your own photos later, replace these four image files while keeping the same filenames (or update the matching `src` values in `index.html`). JPG and PNG are both supported as long as the filename extension in the HTML matches the uploaded file.
+
+Upload the full contents of this ZIP to the root of your GitHub Pages repository. Keep the filenames exactly as shown.
