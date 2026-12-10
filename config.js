@@ -25,7 +25,8 @@ window.weddingConfig = {
       image: "haldi-decor.webp",
       description: "A little sunshine, laughter and lots of happiness.",
       date: "8 February 2027 - Afternoon",
-      time: "Dress Code : Shades of Yellow (or Green, if yellow isn't available) - wear whatever makes you feel your best!",
+      time: "",
+      dress_code: "Shades of Yellow (or Green, if yellow isn't available) - wear whatever makes you feel your best!",
       venue: "Moon and Mars Resorts"
     },
     {
@@ -35,7 +36,8 @@ window.weddingConfig = {
       description: "Music, Dance and beautiful memories.",
       date: "8 February 2027 - Evening",
       time: "",
-      venue: "Kanpur"
+      dress_code: "",
+      venue: "Moon and Mars, Kanpur"
     },
     {
       name: "Wedding",
@@ -43,6 +45,7 @@ window.weddingConfig = {
       image: "wedding-decor.webp",
       description: "The beginning of our forever.",
       date: "9 February 2027 - Evening",
+      dress_code: "",
       time: "",
       venue: "Moon and Mars, Kanpur"
     }
