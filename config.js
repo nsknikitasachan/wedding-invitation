@@ -9,11 +9,11 @@ window.weddingConfig = {
   weddingDateTime: "2027-02-09T19:00:00+05:30",
   weddingDateDisplay: "9 February 2027",
   weddingWeekday: "TUESDAY",
-  ceremonyTime: "6:30 pm",
+  ceremonyTime: "6:00 pm",
 
   venueName: "Moon and Mars",
   venueAddress: "Moon and Mars, Rooma, Kanpur, Uttar Pradesh, India",
-  mapUrl: "https://google.com",
+  mapUrl: "https://maps.app.goo.gl/QFa3YoPnvg7xHRax8",
 
   // Temporary couple placeholder (replace file later with your own photo)
   couplePhoto: "couple-pixel-art.webp",
@@ -24,27 +24,27 @@ window.weddingConfig = {
       icon: "☼",
       image: "haldi-decor.webp",
       description: "A little sunshine, laughter and lots of happiness.",
-      date: "8 February 2027 - Afternoon",
+      date: "Dress Code : Shades of Yellow (or Green, if yellow isn't available)—wear whatever makes you feel your best!",
       time: "",
-      venue: "Dress Code: Shades of Yellow (or Green, if yellow isn't available)—wear whatever makes you feel your best!"
+      venue: "8 February 2027 - Afternoon"
     },
     {
       name: "Sangeet",
       icon: "✿",
       image: "sangeet-decor.webp",
       description: "Colours, music and beautiful memories.",
-      date: "8 February 2027 - Evening",
+      date: "",
       time: "",
-      venue: ""
+      venue: "8 February 2027 - Evening"
     },
     {
       name: "Wedding",
       icon: "♡",
       image: "wedding-decor.webp",
       description: "The beginning of our forever.",
-      date: "9 February 2027",
+      date: "",
       time: "",
-      venue: ""
+      venue: "9 February 2027"
     }
   ]
 };
