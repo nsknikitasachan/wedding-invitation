@@ -16,13 +16,13 @@ window.weddingConfig = {
   mapUrl: "https://google.com",
 
   // Temporary couple placeholder (replace file later with your own photo)
-  couplePhoto: "couple-placeholder.jpg",
+  couplePhoto: "couple-pixel-art.webp",
 
   events: [
     {
       name: "Haldi",
       icon: "☼",
-      image: "haldi-decor.jpg",
+      image: "haldi-decor.webp",
       description: "A little sunshine, laughter and lots of happiness.",
       date: "Date to be announced",
       time: "Time to be announced",
@@ -31,7 +31,7 @@ window.weddingConfig = {
     {
       name: "Sangeet",
       icon: "✿",
-      image: "sangeet-decor.jpg",
+      image: "sangeet-decor.webp",
       description: "Colours, music and beautiful memories.",
       date: "Date to be announced",
       time: "Time to be announced",
@@ -40,7 +40,7 @@ window.weddingConfig = {
     {
       name: "Wedding",
       icon: "♡",
-      image: "wedding-decor.jpg",
+      image: "wedding-decor.webp",
       description: "The beginning of our forever.",
       date: "9 February 2027",
       time: "Time to be announced",

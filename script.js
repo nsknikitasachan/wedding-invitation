@@ -46,10 +46,9 @@ function initScratchGallery(){
    const r=canvas.getBoundingClientRect();
    ctx.globalCompositeOperation="destination-out";
    ctx.beginPath();ctx.arc(e.clientX-r.left,e.clientY-r.top,13,0,Math.PI*2);ctx.fill();
-   const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-   let clear=0,total=0;
-   for(let i=3;i<pixels.length;i+=64){total++;if(pixels[i]<40)clear++}
-   if(total&&clear/total>.42){cleared=true;canvas.classList.add("is-cleared")}
+   // Clear the foil after a modest amount of scratching; avoid expensive full-canvas pixel scans.
+   scratch.strokes=(scratch.strokes||0)+1;
+   if(scratch.strokes>42){cleared=true;canvas.classList.add("is-cleared")}
   }
   canvas.addEventListener("pointerdown",e=>{if(cleared)return;drawing=true;canvas.setPointerCapture(e.pointerId);scratch(e);e.preventDefault()});
   canvas.addEventListener("pointermove",e=>{if(drawing){scratch(e);e.preventDefault()}});

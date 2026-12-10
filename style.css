@@ -141,21 +141,34 @@
 }
 
 
-/* Four small scratch-to-reveal photos placed around the existing closing card text */
+/* A relaxed horizontal row of scratch-to-reveal photos inside the closing card */
 .closing{position:relative;overflow:hidden}
+.scratch-photo-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(9px,2.2vw,22px);
+  width:min(92%,760px);
+  margin:34px auto 30px;
+  padding:8px 0;
+}
 .closing-scratch{
-  position:absolute;
-  z-index:3;
-  width:clamp(72px,13vw,132px);
-  aspect-ratio:1.28/1;
+  position:relative;
+  flex:1 1 0;
+  min-width:0;
+  max-width:164px;
+  aspect-ratio:1.05/1;
   overflow:hidden;
-  border:1px solid rgba(185,143,70,.7);
-  border-radius:2px;
-  background:#d9b66e;
-  box-shadow:0 5px 16px rgba(30,24,15,.13);
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
   touch-action:none;
   user-select:none;
+  transform:translateY(0) rotate(-2deg);
 }
+.closing-scratch:nth-child(even){transform:translateY(9px) rotate(2deg)}
+.closing-scratch:nth-child(3){transform:translateY(-5px) rotate(-1deg)}
 .closing-scratch img{display:block;width:100%;height:100%;object-fit:cover}
 .closing-scratch .scratch-cover{
   position:absolute;inset:0;width:100%;height:100%;
@@ -164,16 +177,22 @@
 .closing-scratch .scratch-cover.is-cleared{
   opacity:0;pointer-events:none;transition:opacity .35s ease;
 }
-.closing-scratch-1{left:5%;top:4%}
-.closing-scratch-2{right:5%;top:4%}
-.closing-scratch-3{left:5%;bottom:8%}
-.closing-scratch-4{right:5%;bottom:8%}
 @media(max-width:600px){
-  .closing{padding-top:112px;padding-bottom:112px}
-  .closing-scratch{width:clamp(66px,21vw,88px);aspect-ratio:1.18/1}
-  .closing-scratch-1{left:5%;top:12px}
-  .closing-scratch-2{right:5%;top:12px}
-  .closing-scratch-3{left:5%;bottom:14px}
-  .closing-scratch-4{right:5%;bottom:14px}
+  .scratch-photo-row{
+    width:94%;
+    gap:7px;
+    margin:25px auto 24px;
+    overflow-x:auto;
+    justify-content:flex-start;
+    scrollbar-width:none;
+  }
+  .scratch-photo-row::-webkit-scrollbar{display:none}
+  .closing-scratch{
+    flex:0 0 22%;
+    max-width:none;
+    aspect-ratio:.9/1;
+  }
 }
-@media(prefers-reduced-motion:reduce){.closing-scratch .scratch-cover.is-cleared{transition:none}}
+@media(prefers-reduced-motion:reduce){
+  .closing-scratch .scratch-cover.is-cleared{transition:none}
+}

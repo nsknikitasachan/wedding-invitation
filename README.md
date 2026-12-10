@@ -9,10 +9,10 @@ Upload these files to the same root folder as your existing site, replacing `ind
 - style.css
 - script.js
 - config.js
-- haldi-decor.jpg
-- sangeet-decor.jpg
-- wedding-decor.jpg
-- couple-pixel-art.png
+- haldi-decor.webp
+- sangeet-decor.webp
+- wedding-decor.webp
+- couple-pixel-art.webp
 
 Also upload your own licensed/owned background audio file named exactly `music.mp3` to the repository root.
 The site starts music after the visitor clicks Open Invitation. The floating music control toggles playback.
@@ -22,10 +22,10 @@ Do not delete your existing README or unrelated repository files.
 
 ## Scratch-to-reveal memory gallery
 A four-photo scratch gallery has been added at the very end of the invitation. Visitors can scratch the gold cover with a mouse, finger, or stylus. The gallery images are:
-- `abhiniks1.png` — couple pixel-art portrait
-- `abhiniks2.jpg` — Haldi decor
-- `abhiniks3.jpg` — Sangeet decor
-- `abhiniks4.jpg` — Wedding decor
+- `couple-pixel-art.webp` — couple pixel-art portrait
+- `haldi-decor.webp` — Haldi decor
+- `sangeet-decor.webp` — Sangeet decor
+- `wedding-decor.webp` — Wedding decor
 
 To use your own photos later, replace these four image files while keeping the same filenames (or update the matching `src` values in `index.html`). JPG and PNG are both supported as long as the filename extension in the HTML matches the uploaded file.
 
