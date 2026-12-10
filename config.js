@@ -24,7 +24,7 @@ window.weddingConfig = {
       icon: "☼",
       image: "haldi-decor.webp",
       description: "A little sunshine, laughter and lots of happiness.",
-      date: "Dress Code : Shades of Yellow (or Green, if yellow isn't available)—wear whatever makes you feel your best!",
+      date: "Dress Code : Shades of Yellow (or Green, if yellow isn't available) - wear whatever makes you feel your best!",
       time: "",
       venue: "8 February 2027 - Afternoon"
     },
