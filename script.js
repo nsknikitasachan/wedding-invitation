@@ -23,79 +23,40 @@ $("openInvite").addEventListener("click",()=>{startMusic();$("home").classList.a
 $("envelopeButton").addEventListener("click",()=>{$("envelopeButton").classList.add("open");setTimeout(reveal,1050)});
 $("skipEnvelope").addEventListener("click",reveal);$("backToTop").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));init();
 
-// Mouse, finger and stylus scratching for the memory gallery.
+// Simple mouse/finger scratch interaction for the four small closing-card photos.
 function initScratchGallery(){
- document.querySelectorAll(".scratch-frame").forEach(frame=>{
+ document.querySelectorAll(".closing-scratch").forEach(frame=>{
   const canvas=frame.querySelector(".scratch-cover");
   const img=frame.querySelector("img");
   if(!canvas||!img)return;
-  const ctx=canvas.getContext("2d",{willReadFrequently:true});
-  let drawing=false, cleared=false, lastCheck=0;
-  function paintCover(){
-   const rect=frame.getBoundingClientRect();
-   if(!rect.width||!rect.height)return;
+  const ctx=canvas.getContext("2d");
+  let drawing=false,cleared=false;
+  function paint(){
+   const r=frame.getBoundingClientRect();
+   if(!r.width||!r.height)return;
    const dpr=Math.min(window.devicePixelRatio||1,2);
-   canvas.width=Math.round(rect.width*dpr);
-   canvas.height=Math.round(rect.height*dpr);
-   canvas.style.width=rect.width+"px";
-   canvas.style.height=rect.height+"px";
+   canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
    ctx.setTransform(dpr,0,0,dpr,0,0);
-   const w=rect.width,h=rect.height;
-   const grad=ctx.createLinearGradient(0,0,w,h);
-   grad.addColorStop(0,"#e8d3a7");
-   grad.addColorStop(.5,"#c9a45e");
-   grad.addColorStop(1,"#ead9b5");
-   ctx.globalCompositeOperation="source-over";
-   ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
-   // Subtle foil texture and centered instruction.
-   ctx.strokeStyle="rgba(255,255,255,.22)";ctx.lineWidth=1;
-   for(let x=-h;x<w;x+=18){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+h,h);ctx.stroke()}
-   ctx.strokeStyle="rgba(120,82,30,.18)";
-   ctx.strokeRect(9,9,w-18,h-18);
-   ctx.fillStyle="#fff8e8";ctx.textAlign="center";ctx.textBaseline="middle";
-   ctx.font="500 11px Montserrat, Arial, sans-serif";
-   ctx.fillText("✦  SCRATCH TO REVEAL  ✦",w/2,h/2);
-   ctx.font="18px Georgia,serif";ctx.fillText("♡",w/2,h/2+25);
+   const g=ctx.createLinearGradient(0,0,r.width,r.height);
+   g.addColorStop(0,"#ead9b8");g.addColorStop(.5,"#caa45f");g.addColorStop(1,"#ead9b8");
+   ctx.globalCompositeOperation="source-over";ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);
   }
-  function point(e){
-   const r=canvas.getBoundingClientRect();
-   return {x:e.clientX-r.left,y:e.clientY-r.top};
-  }
-  function erase(e){
+  function scratch(e){
    if(!drawing||cleared)return;
-   const p=point(e);
-   ctx.save();
+   const r=canvas.getBoundingClientRect();
    ctx.globalCompositeOperation="destination-out";
-   ctx.beginPath();ctx.arc(p.x,p.y,19,0,Math.PI*2);ctx.fill();
-   ctx.restore();
-   const now=Date.now();
-   if(now-lastCheck>450){lastCheck=now;checkProgress()}
+   ctx.beginPath();ctx.arc(e.clientX-r.left,e.clientY-r.top,13,0,Math.PI*2);ctx.fill();
+   const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+   let clear=0,total=0;
+   for(let i=3;i<pixels.length;i+=64){total++;if(pixels[i]<40)clear++}
+   if(total&&clear/total>.42){cleared=true;canvas.classList.add("is-cleared")}
   }
-  function checkProgress(){
-   if(cleared)return;
-   try{
-    const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-    let transparent=0,total=0;
-    // Sample every 16th pixel to keep checks light on phones.
-    for(let i=3;i<data.length;i+=64){total++;if(data[i]<40)transparent++}
-    if(total&&transparent/total>.48){
-     cleared=true;canvas.classList.add("is-cleared");
-    }
-   }catch(err){}
-  }
-  canvas.addEventListener("pointerdown",e=>{
-   if(cleared)return;
-   drawing=true;canvas.setPointerCapture?.(e.pointerId);erase(e);e.preventDefault();
-  });
-  canvas.addEventListener("pointermove",e=>{if(drawing){erase(e);e.preventDefault()}});
-  const stop=()=>{drawing=false;checkProgress()};
-  canvas.addEventListener("pointerup",stop);
-  canvas.addEventListener("pointercancel",stop);
-  canvas.addEventListener("lostpointercapture",stop);
-  if(img.complete)paintCover();else img.addEventListener("load",paintCover,{once:true});
-  if("ResizeObserver" in window){
-   const ro=new ResizeObserver(()=>{if(!cleared)paintCover()});ro.observe(frame);
-  }else window.addEventListener("resize",()=>{if(!cleared)paintCover()});
+  canvas.addEventListener("pointerdown",e=>{if(cleared)return;drawing=true;canvas.setPointerCapture(e.pointerId);scratch(e);e.preventDefault()});
+  canvas.addEventListener("pointermove",e=>{if(drawing){scratch(e);e.preventDefault()}});
+  const stop=()=>drawing=false;
+  canvas.addEventListener("pointerup",stop);canvas.addEventListener("pointercancel",stop);canvas.addEventListener("lostpointercapture",stop);
+  if(img.complete)paint();else img.addEventListener("load",paint,{once:true});
+  if("ResizeObserver"in window){const ro=new ResizeObserver(()=>{if(!cleared)paint()});ro.observe(frame)}
  });
 }
 window.addEventListener("load",initScratchGallery);
